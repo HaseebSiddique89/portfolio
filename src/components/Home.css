@@ -1,0 +1,479 @@
+.home {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--background) 0%, var(--background-light) 100%);
+  overflow: hidden;
+}
+
+/* Particle Effects */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--secondary);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+/* Hero Content */
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 80px);
+  padding: 2rem 0;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.highlight {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: var(--text-light);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Profile Image with Decorative Elements */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  perspective: 1000px;
+  margin-top: 5px;
+  padding-top: 2rem;
+}
+
+.profile-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Decorative Squares - Behind Profile Image */
+.decorative-square {
+  position: absolute;
+  border-radius: 12px;
+  z-index: 1;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.decorative-square-1 {
+  width: 140px;
+  height: 140px;
+  top: -20px;
+  left: -50px;
+  transform: rotate(-12deg);
+  background: linear-gradient(135deg, rgba(52, 73, 94, 0.3), rgba(52, 152, 219, 0.3));
+  animation: float 8s ease-in-out infinite;
+}
+
+.decorative-square-2 {
+  width: 100px;
+  height: 100px;
+  bottom: -30px;
+  right: -40px;
+  transform: rotate(18deg);
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.3), rgba(231, 76, 60, 0.3));
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.decorative-square-3 {
+  width: 70px;
+  height: 70px;
+  top: 40%;
+  right: -80px;
+  transform: translateY(-50%) rotate(45deg);
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.3), rgba(39, 174, 96, 0.3));
+  animation: float 6s ease-in-out infinite;
+}
+
+.decorative-square-4 {
+  width: 110px;
+  height: 110px;
+  bottom: 40px;
+  left: -70px;
+  transform: rotate(-25deg);
+  background: linear-gradient(135deg, rgba(39, 174, 96, 0.3), rgba(52, 73, 94, 0.3));
+  animation: float 7s ease-in-out infinite reverse;
+}
+
+/* Main Profile Image */
+.profile-image {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  background: linear-gradient(135deg, var(--background), var(--background-light));
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.02);
+  box-shadow: 
+    0 35px 70px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease;
+}
+
+.profile-image:hover .profile-pic {
+  transform: scale(1.05);
+}
+
+/* Profile Overlay */
+.profile-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    transparent,
+    rgba(44, 62, 80, 0.8) 30%,
+    rgba(44, 62, 80, 0.95)
+  );
+  padding: 3rem 2rem 2rem;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  z-index: 4;
+}
+
+.profile-image:hover .profile-overlay {
+  transform: translateY(0);
+}
+
+.profile-info h3 {
+  color: var(--background);
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.profile-info p {
+  color: var(--background);
+  font-size: 1.1rem;
+  opacity: 0.95;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rotation, 0deg));
+  }
+  50% {
+    transform: translateY(-15px) rotate(var(--rotation, 0deg));
+  }
+}
+
+/* Glow Effect */
+.profile-image::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--success));
+  border-radius: 32px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.profile-image:hover::before {
+  opacity: 0.3;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/* Social Links */
+.social-links {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  gap: 1rem;
+  z-index: 3;
+}
+
+.social-link {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.social-link:hover {
+  background: var(--secondary);
+  color: var(--background);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-hover);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: none;
+  color: var(--background);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 3;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.scroll-indicator:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-hover);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+  }
+
+  .profile-image {
+    width: 360px;
+    height: 360px;
+  }
+
+  .decorative-square-1 {
+    width: 120px;
+    height: 120px;
+    top: -15px;
+    left: -40px;
+  }
+
+  .decorative-square-2 {
+    width: 85px;
+    height: 85px;
+    bottom: -25px;
+    right: -35px;
+  }
+
+  .decorative-square-3 {
+    width: 60px;
+    height: 60px;
+    top: 40%;
+    right: -70px;
+  }
+
+  .decorative-square-4 {
+    width: 95px;
+    height: 95px;
+    bottom: 30px;
+    left: -55px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .social-links {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .scroll-indicator {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin: 2rem auto 0;
+  }
+
+  .profile-image {
+    width: 320px;
+    height: 320px;
+  }
+
+  .decorative-square-1 {
+    width: 100px;
+    height: 100px;
+    top: -10px;
+    left: -30px;
+  }
+
+  .decorative-square-2 {
+    width: 60px;
+    height: 60px;
+    bottom: -15px;
+    right: -20px;
+  }
+
+  .decorative-square-3 {
+    width: 40px;
+    height: 40px;
+    top: 40%;
+    right: -50px;
+  }
+
+  .decorative-square-4 {
+    width: 80px;
+    height: 80px;
+    bottom: 25px;
+    left: -40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.875rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .profile-image {
+    width: 280px;
+    height: 280px;
+  }
+
+  .decorative-square-1 {
+    width: 80px;
+    height: 80px;
+    top: -5px;
+    left: -25px;
+  }
+
+  .decorative-square-2 {
+    width: 60px;
+    height: 60px;
+    bottom: -15px;
+    right: -20px;
+  }
+
+  .decorative-square-3 {
+    width: 40px;
+    height: 40px;
+    right: -25px;
+  }
+
+  .decorative-square-4 {
+    width: 65px;
+    height: 65px;
+    bottom: 20px;
+    left: -30px;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+}
